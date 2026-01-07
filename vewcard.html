@@ -277,13 +277,10 @@
             border-radius: 6px;
         }
 
-        /* Read-only and Disabled Styling */
         input:read-only,
         select:disabled {
             background-color: #f3f4f6;
-            /* Light gray */
             color: #555;
-            /* Darker grey for readability */
             border-color: #E5E7EB;
             cursor: default;
             outline: none;
@@ -297,7 +294,6 @@
 
         input:read-only:focus {
             border-color: #E5E7EB;
-            /* No focus highlight for read-only */
         }
 
         .not-specified {
@@ -334,8 +330,6 @@
             }
         }
 
-
-        /* Enhanced Toast Styles */
         .toast-container {
             position: fixed;
             top: 24px;
@@ -347,11 +341,9 @@
 
         .toast {
             background: #1F2937;
-            /* Dark background */
             color: #fff;
             padding: 12px 24px;
             border-radius: 50px;
-            /* Pill shape */
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
             font-size: 14px;
             font-weight: 500;
@@ -503,8 +495,6 @@
             </div>
         </div>
     </main>
-
-    <!-- New Toast Container -->
     <div id="toast-container" class="toast-container"></div>
 
     <div class="spinner-wrap" id="loader">
@@ -512,7 +502,6 @@
     </div>
 
     <script>
-        // Mock Data Seeding (Enhanced with 3 more records)
         const defaultEmployees = [
             {
                 id: "U1001",
@@ -564,19 +553,14 @@
             }
         ];
 
-        // Initialize or update localStorage
-        // Always reset if current list is small (which implies it's from the previous limited run) or empty
         if (!localStorage.getItem("employees") || JSON.parse(localStorage.getItem("employees")).length < 4) {
             localStorage.setItem("employees", JSON.stringify(defaultEmployees));
         }
-
-        // Enhanced Toast Function
         function toast(msg, type = 'info') {
             const container = document.getElementById('toast-container');
             const el = document.createElement('div');
             el.className = `toast ${type}`;
 
-            // Icons based on type
             let icon = '🔔';
             if (type === 'success') icon = '✅';
             if (type === 'error') icon = '⚠️';
@@ -584,13 +568,9 @@
 
             el.innerHTML = `<span>${icon}</span> <span>${msg}</span>`;
             container.appendChild(el);
-
-            // Trigger animation
             requestAnimationFrame(() => {
                 el.classList.add('show');
             });
-
-            // Remove after delay
             setTimeout(() => {
                 el.classList.remove('show');
                 setTimeout(() => el.remove(), 300);
@@ -636,8 +616,6 @@
                 if (!emp) {
                     loader.style.display = "none";
                     toast("Employee not found", "error");
-
-                    // Fallback display
                     empName.textContent = "Not Found";
                     empId.textContent = "---";
                     return;
@@ -655,7 +633,6 @@
                     const [code] = emp.primaryContact.split("-");
                     const countryCode = document.getElementById("countryCode");
                     if (countryCode) {
-                        // Auto-add option if missing
                         if (!Array.from(countryCode.options).some(o => o.value === code)) {
                             const opt = document.createElement('option');
                             opt.value = code;
@@ -673,7 +650,6 @@
                         const [code] = emp.secondaryContact.split("-");
                         const secondaryContactCode = document.getElementById("secondaryContactCode");
                         if (secondaryContactCode) {
-                            // Auto-add option if missing
                             if (!Array.from(secondaryContactCode.options).some(o => o.value === code)) {
                                 const opt = document.createElement('option');
                                 opt.value = code;

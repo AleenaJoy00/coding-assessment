@@ -1,539 +1,707 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<title>View Employee Profile</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>View Employee Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-*{box-sizing:border-box;font-family:Inter,system-ui,Arial}
-body{
-  margin:0;
-  background:#F1F3F7;
-  display:flex;
-  flex-direction:column;
-  height:100vh;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Inter, system-ui, Arial
+        }
 
-header{
-  background:#fff;
-  padding:16px 24px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  box-shadow:0 1px 3px rgba(0,0,0,0.1);
-  border-bottom:1px solid #E5E7EB;
-  position:relative;
-}
+        body {
+            margin: 0;
+            background: #F1F3F7;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
 
-header h1{
-  margin:0;
-  font-size:24px;
-  font-weight:600;
-  color:#1F2937;
-  flex:1;
-  text-align:center;
-}
+        header {
+            background: #fff;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid #E5E7EB;
+            position: relative;
+        }
 
-.user-info{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+            color: #1F2937;
+            flex: 1;
+            text-align: center;
+        }
 
-.user-info span{
-  text-align:right;
-}
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-.user-name{
-  font-weight:500;
-  color:#1F2937;
-  margin:0;
-}
+        .user-info span {
+            text-align: right;
+        }
 
-.user-role{
-  font-size:12px;
-  color:#6B7280;
-  margin:0;
-}
+        .user-name {
+            font-weight: 500;
+            color: #1F2937;
+            margin: 0;
+        }
 
-.user-avatar{
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  background:#3B82F6;
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:600;
-}
+        .user-role {
+            font-size: 12px;
+            color: #6B7280;
+            margin: 0;
+        }
 
-.sidebar{
-  position:fixed;
-  left:0;
-  top:0;
-  width:68px;
-  height:100vh;
-  background:#2D2557;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  padding:20px 0;
-  gap:20px;
-}
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3B82F6;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
 
-.logo{
-  width:40px;
-  height:40px;
-  background:#6D28D9;
-  border-radius:8px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#fff;
-  font-weight:bold;
-  font-size:20px;
-}
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 68px;
+            height: 100vh;
+            background: #2D2557;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            gap: 20px;
+        }
 
-.nav-icon{
-  width:40px;
-  height:40px;
-  border-radius:8px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#A0AEC0;
-  cursor:pointer;
-  font-size:20px;
-}
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: #6D28D9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+            font-size: 20px;
+        }
 
-.nav-icon:hover{
-  background:#3D3B5C;
-}
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A0AEC0;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.2s;
+        }
 
-main{
-  margin-left:68px;
-  flex:1;
-  overflow-y:auto;
-  padding:20px;
-}
+        .nav-icon:hover {
+            background: #3D3B5C;
+            color: #fff;
+        }
 
-.page{
-  padding:0;
-}
+        main {
+            margin-left: 68px;
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
 
-.container{
-  display:flex;
-  gap:20px;
-  transition:all .3s ease;
-}
+        .page {
+            padding: 0;
+        }
 
-.card{
-  background:#E5E8FF;
-  box-shadow:0px 4px 4px rgba(0,0,0,0.25);
-  border-radius:10px;
-  padding:20px;
-}
+        .container {
+            display: flex;
+            gap: 20px;
+            transition: all .3s ease;
+        }
 
-
-.profile-card{
-  background:#fff;
-  flex:2;
-  min-width:20rem;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  text-align:center;
-}
-
-.profile-img{
-  width:200px;
-  height:200px;
-  border-radius:50%;
-  background:#dcdcdc;
-  margin-bottom:15px;
-}
-
-.profile-card button{
-  background:#2A00B2;
-  color:#fff;
-  border:none;
-  padding:10px 16px;
-  border-radius:6px;
-  cursor:pointer;
-  margin-bottom:12px;
-}
-
-.profile-card h2{
-  margin:10px 0 4px;
-  font-size:22px;
-  font-weight:700;
-  color:#1F2937;
-}
-
-.profile-card p{
-  margin:0;
-  color:#555;
-}
-
-#empId{
-  font-size:14px;
-  color:#6B7280;
-  font-weight:500;
-}
-
-.qr{
-  margin-top:16px;
-  font-size:14px;
-  color:#333;
-}
-
-.qr-content{
-  margin-top:12px;
-}
-
-.qr-code{
-  width:100%;
-  padding:14px;
-  background:#f9f9f9;
-  border:2px dashed #D2D5DA;
-  border-radius:6px;
-  margin-top:10px;
-  font-size:16px;
-  font-weight:600;
-  color:#1F2937;
-}
-
-.qr-buttons{
-  display:flex;
-  gap:10px;
-  margin-top:10px;
-}
-
-.qr-btn{
-  background:#2A00B2;
-  color:#fff;
-  border:none;
-  padding:8px 12px;
-  border-radius:4px;
-  cursor:pointer;
-  font-size:12px;
-  font-weight:500;
-}
-
-.qr-btn:hover{
-  background:#1a0080;
-}
-
-.qr-btn.download{
-  background:#333;
-}
-
-.qr-btn.download:hover{
-  background:#1a1a1a;
-}
-
-.details-card{
-  flex:3;
-  min-width:50rem;
-}
-
-.details-card h1{
-  margin-top:0;
-}
-
-.field{
-  margin-bottom:14px;
-}
-
-label{
-  display:block;
-  font-size:16px;
-  font-weight:500;
-  color:#6D7280;
-  margin-bottom:6px;
-}
-
-label .required{
-  color:#FF0000;
-}
-
-input{
-  width:100%;
-  height:42px;
-  padding:0 12px;
-  font-size:16px;
-  background:#f9f9f9;
-  border:2px solid #D2D5DA;
-  border-radius:6px;
-}
-
-input:disabled{
-  color:#333;
-}
-
-.not-specified{
-  padding:10px;
-  background:#f9f9f9;
-  border:2px solid #D2D5DA;
-  border-radius:6px;
-  color:#777;
-}
+        .card {
+            background: #E5E8FF;
+            box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+            padding: 20px;
+        }
 
 
-.spinner-wrap{
-  position:fixed;
-  inset:0;
-  background:rgba(255,255,255,.7);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  z-index:100;
-}
+        .profile-card {
+            background: #fff;
+            flex: 2;
+            min-width: 20rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
 
-.spinner{
-  width:40px;
-  height:40px;
-  border:4px solid #ccc;
-  border-top:4px solid #2A00B2;
-  border-radius:50%;
-  animation:spin 1s linear infinite;
-}
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #dcdcdc;
+            margin-bottom: 15px;
+        }
 
-@keyframes spin{
-  to{transform:rotate(360deg)}
-}
+        .profile-card button {
+            background: #2A00B2;
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        .profile-card h2 {
+            margin: 10px 0 4px;
+            font-size: 22px;
+            font-weight: 700;
+            color: #1F2937;
+        }
+
+        .profile-card p {
+            margin: 0;
+            color: #555;
+        }
+
+        #empId {
+            font-size: 14px;
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .qr {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .qr-content {
+            margin-top: 12px;
+        }
+
+        .qr-code {
+            width: 100%;
+            padding: 14px;
+            background: #f9f9f9;
+            border: 2px dashed #D2D5DA;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1F2937;
+        }
+
+        .qr-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .qr-btn {
+            background: #2A00B2;
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .qr-btn:hover {
+            background: #1a0080;
+        }
+
+        .qr-btn.download {
+            background: #333;
+        }
+
+        .qr-btn.download:hover {
+            background: #1a1a1a;
+        }
+
+        .details-card {
+            flex: 3;
+            min-width: 50rem;
+        }
+
+        .details-card h1 {
+            margin-top: 0;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 16px;
+            font-weight: 500;
+            color: #6D7280;
+            margin-bottom: 6px;
+        }
+
+        label .required {
+            color: #FF0000;
+        }
+
+        input,
+        select {
+            width: 100%;
+            height: 42px;
+            padding: 0 12px;
+            font-size: 16px;
+            background: #f9f9f9;
+            border: 2px solid #D2D5DA;
+            border-radius: 6px;
+        }
+
+        /* Read-only and Disabled Styling */
+        input:read-only,
+        select:disabled {
+            background-color: #f3f4f6;
+            /* Light gray */
+            color: #555;
+            /* Darker grey for readability */
+            border-color: #E5E7EB;
+            cursor: default;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #2A00B2;
+        }
+
+        input:read-only:focus {
+            border-color: #E5E7EB;
+            /* No focus highlight for read-only */
+        }
+
+        .not-specified {
+            padding: 10px;
+            background: #f9f9f9;
+            border: 2px solid #D2D5DA;
+            border-radius: 6px;
+            color: #777;
+        }
 
 
-.toast{
-  position:fixed;
-  top:20px;
-  left:50%;
-  transform:translateX(-50%);
-  padding:12px 18px;
-  color:#fff;
-  border-radius:6px;
-  z-index:200;
-}
+        .spinner-wrap {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, .7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #ccc;
+            border-top: 4px solid #2A00B2;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
 
 
-@media(max-width:1020px){
-  .container{flex-direction:column}
-  .profile-img{width:100px;height:100px}
-}
-@media(max-width:600px){
-  .profile-img{width:150px;height:150px}
-}
-</style>
+        /* Enhanced Toast Styles */
+        .toast-container {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: #1F2937;
+            /* Dark background */
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            /* Pill shape */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.success {
+            background: #059669;
+        }
+
+        .toast.error {
+            background: #DC2626;
+        }
+
+        .toast.info {
+            background: #2563EB;
+        }
+
+
+        @media(max-width:1020px) {
+            .container {
+                flex-direction: column
+            }
+
+            .profile-img {
+                width: 100px;
+                height: 100px
+            }
+        }
+
+        @media(max-width:600px) {
+            .profile-img {
+                width: 150px;
+                height: 150px
+            }
+        }
+    </style>
 </head>
 
 <body>
-<header>
-  <h1>EMPLOYEE MANAGEMENT</h1>
-  <div class="user-info">
-    <span>
-      <p class="user-name">Initial User</p>
-      <p class="user-role">user role</p>
-    </span>
-    <div class="user-avatar">U</div>
-  </div>
-</header>
-
-<div class="sidebar">
-  <div class="logo">📋</div>
-  <div class="nav-icon" title="Dashboard">📊</div>
-  <div class="nav-icon" title="Tasks">✓</div>
-  <div class="nav-icon" title="Files">📁</div>
-  <div class="nav-icon" title="Settings">⚙️</div>
-</div>
-
-<main>
-<div class="page">
-  <div class="container">
-
-   
-    <div class="profile-card card">
-      <div class="profile-img" aria-label="Profile image" role="img"></div>
-      <button aria-label="Update Authentication Image" onclick="alert('Face recognition update feature - Coming soon!')">
-        Update Authentication Image
-      </button>
-      <h2 id="empName">—</h2>
-      <p id="empId">—</p>
-      <div class="qr">
-        QR Code Access
-        <div class="qr-content">
-         <div class="qr-code" id="qrCodeText">—</div>
-
+    <header>
+        <h1>EMPLOYEE MANAGEMENT</h1>
+        <div class="user-info">
+            <span>
+                <p class="user-name">Initial User</p>
+                <p class="user-role">user role</p>
+            </span>
+            <div class="user-avatar">U</div>
         </div>
-      </div>
+    </header>
+
+    <div class="sidebar">
+        <div class="logo">📋</div>
+        <div class="nav-icon" onclick="comingSoon('Dashboard')" title="Dashboard">📊</div>
+        <div class="nav-icon" onclick="comingSoon('Tasks')" title="Tasks">✓</div>
+        <div class="nav-icon" onclick="comingSoon('Files')" title="Files">📁</div>
+        <div class="nav-icon" onclick="comingSoon('Settings')" title="Settings">⚙️</div>
     </div>
 
-  
-    <div class="details-card card">
-      <h1>Profile View</h1>
+    <main>
+        <div class="page">
+            <div class="container">
 
-      <div class="field">
-        <label>Full Name <span class="required">*</span></label>
-        <input id="fullName">
-      </div>
 
-      <div class="field">
-        <label>EmployeeId <span class="required">*</span></label>
-        <input id="employeeId">
-      </div>
+                <div class="profile-card card">
+                    <div class="profile-img" aria-label="Profile image" role="img"></div>
+                    <button aria-label="Update Authentication Image" onclick="comingSoon('Face recognition update')">
+                        Update Authentication Image
+                    </button>
+                    <h2 id="empName">—</h2>
+                    <p id="empId">—</p>
+                    <div class="qr">
+                        QR Code Access
+                        <div class="qr-content">
+                            <div class="qr-code" id="qrCodeText">—</div>
 
-      <div class="field">
-        <label>Primary Contact Number <span class="required">*</span></label>
-        <div style="display:flex;gap:10px;align-items:center">
-          <select id="countryCode" style="width:80px;height:42px;padding:0 8px;border:2px solid #D2D5DA;border-radius:6px;font-size:14px">
-            <option>+91</option>
-            <option>+971</option>
-            <option>+1</option>
-          </select>
-          <input id="primaryContact" style="flex:1">
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="details-card card">
+                    <h1>Profile View</h1>
+
+                    <div class="field">
+                        <label>Full Name <span class="required">*</span></label>
+                        <input id="fullName" readonly>
+                    </div>
+
+                    <div class="field">
+                        <label>EmployeeId <span class="required">*</span></label>
+                        <input id="employeeId" readonly>
+                    </div>
+
+                    <div class="field">
+                        <label>Primary Contact Number <span class="required">*</span></label>
+                        <div style="display:flex;gap:10px;align-items:center">
+                            <select id="countryCode" disabled
+                                style="width:80px;height:42px;padding:0 8px;border:2px solid #D2D5DA;border-radius:6px;font-size:14px">
+                                <option>+91</option>
+                                <option>+971</option>
+                                <option>+1</option>
+                            </select>
+                            <input id="primaryContact" readonly style="flex:1">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Secondary Contact Number</label>
+                        <div style="display:flex;gap:10px;align-items:center">
+                            <select id="secondaryContactCode" disabled
+                                style="width:80px;height:42px;padding:0 8px;border:2px solid #D2D5DA;border-radius:6px;font-size:14px">
+                                <option>+91</option>
+                                <option>+971</option>
+                                <option>+1</option>
+                            </select>
+                            <input id="secondaryContact" readonly style="flex:1">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Default page <span class="required">*</span></label>
+                        <input id="entryPage" readonly>
+                    </div>
+
+                    <div class="field">
+                        <label>Designation <span class="required">*</span></label>
+                        <input id="designation" readonly>
+                    </div>
+
+                    <div class="field">
+                        <label>Employee Type <span class="required">*</span></label>
+                        <input id="employeeType" readonly>
+                    </div>
+
+                </div>
+            </div>
         </div>
-      </div>
+    </main>
 
-      <div class="field">
-        <label>Secondary Contact Number</label>
-        <div style="display:flex;gap:10px;align-items:center">
-          <select style="width:80px;height:42px;padding:0 8px;border:2px solid #D2D5DA;border-radius:6px;font-size:14px">
-            <option>+91</option>
-            <option>+971</option>
-            <option>+1</option>
-          </select>
-          <input id="secondaryContact" style="flex:1">
-        </div>
-      </div>
+    <!-- New Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
 
-      <div class="field">
-        <label>Default page <span class="required">*</span></label>
-        <input id="entryPage">
-      </div>
-
-      <div class="field">
-        <label>Designation <span class="required">*</span></label>
-        <input id="designation">
-      </div>
-
-      <div class="field">
-        <label>Employee Type <span class="required">*</span></label>
-        <input id="employeeType">
-      </div>
-
+    <div class="spinner-wrap" id="loader">
+        <div class="spinner"></div>
     </div>
-  </div>
-</div>
-</main>
 
-<div class="spinner-wrap" id="loader">
-  <div class="spinner"></div>
-</div>
+    <script>
+        // Mock Data Seeding (Enhanced with 3 more records)
+        const defaultEmployees = [
+            {
+                id: "U1001",
+                fullName: "Aleena Joy",
+                employeeId: "EMP010",
+                primaryContact: "+91-9876543210",
+                secondaryContact: "+91-9876543210",
+                roles: ["role_reports"],
+                authorizations: ["Dashboard", "Services"],
+                entryPage: "Employee Management",
+                designation: "Technician",
+                employeeType: "Permanent"
+            },
+            {
+                id: "U1002",
+                fullName: "John Doe",
+                employeeId: "EMP011",
+                primaryContact: "+1-5550001234",
+                secondaryContact: "+1-5550005678",
+                roles: ["role_admin"],
+                authorizations: ["All Access"],
+                entryPage: "Admin Dashboard",
+                designation: "Senior Manager",
+                employeeType: "Contract"
+            },
+            {
+                id: "U1003",
+                fullName: "Sarah Connor",
+                employeeId: "EMP012",
+                primaryContact: "+971-501112222",
+                secondaryContact: "",
+                roles: ["role_user"],
+                authorizations: ["Tasks"],
+                entryPage: "Tasks",
+                designation: "Field Officer",
+                employeeType: "Permanent"
+            },
+            {
+                id: "U1004",
+                fullName: "Michael Smith",
+                employeeId: "EMP013",
+                primaryContact: "+91-9988776655",
+                secondaryContact: "+91-1122334455",
+                roles: ["role_viewer"],
+                authorizations: ["Read Only"],
+                entryPage: "Profile",
+                designation: "Intern",
+                employeeType: "Probation"
+            }
+        ];
 
-<script>
-if(!localStorage.getItem("employees")){
-  localStorage.setItem("employees", JSON.stringify([
-    {
-      id: "U1001",
-      fullName: "Aleena joy",
-      employeeId: "EMP010",
-      primaryContact: "+91-9876543210",
-      secondaryContact: "+91-9876543210",
-      roles: ["role_reports"],
-      authorizations: ["Dashboard", "Services"],
-      entryPage: "Employee Management",
-      designation: "Technician",
-      employeeType: "Permanent"
-    }
-  ]));
-}
+        // Initialize or update localStorage
+        // Always reset if current list is small (which implies it's from the previous limited run) or empty
+        if (!localStorage.getItem("employees") || JSON.parse(localStorage.getItem("employees")).length < 4) {
+            localStorage.setItem("employees", JSON.stringify(defaultEmployees));
+        }
 
-function toast(msg,type){
-  const t=document.createElement("div");
-  t.className="toast";
-  t.style.background=type==="error"?"#d32f2f":"#2e7d32";
-  t.innerText=msg;
-  document.body.appendChild(t);
-  setTimeout(()=>t.remove(),3000);
-}
+        // Enhanced Toast Function
+        function toast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
 
-function getUserId(){
-  const params = new URLSearchParams(window.location.search);
-  return params.get("userId");
-}
+            // Icons based on type
+            let icon = '🔔';
+            if (type === 'success') icon = '✅';
+            if (type === 'error') icon = '⚠️';
+            if (type === 'info') icon = 'ℹ️';
 
-function formatPhone(num){
-  if(!num||!num.includes("-")) return "";
-  const [code,number]=num.split("-");
-  return number;
-}
+            el.innerHTML = `<span>${icon}</span> <span>${msg}</span>`;
+            container.appendChild(el);
 
-document.addEventListener("DOMContentLoaded", () => {
+            // Trigger animation
+            requestAnimationFrame(() => {
+                el.classList.add('show');
+            });
 
-  const empName = document.getElementById("empName");
-  const empId = document.getElementById("empId");
-  const fullName = document.getElementById("fullName");
-  const employeeId = document.getElementById("employeeId");
-  const primaryContact = document.getElementById("primaryContact");
-  const secondaryContact = document.getElementById("secondaryContact");
-  const entryPage = document.getElementById("entryPage");
-  const designation = document.getElementById("designation");
-  const employeeType = document.getElementById("employeeType");
-  const loader = document.getElementById("loader");
+            // Remove after delay
+            setTimeout(() => {
+                el.classList.remove('show');
+                setTimeout(() => el.remove(), 300);
+            }, 3000);
+        }
 
-  try {
-    const userId = getUserId() || "U1001"; 
-    const employees = JSON.parse(localStorage.getItem("employees") || "[]");
+        function comingSoon(featureName) {
+            toast(`${featureName} feature coming soon!`, 'info');
+        }
 
-    const emp = employees.find(
-      e => e.id.toLowerCase() === userId.toLowerCase()
-    );
+        function getUserId() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get("userId");
+        }
 
-    if (!emp) {
-      toast("Employee not found", "error");
-      return;
-    }
- 
-    empName.textContent = emp.fullName;
-    empId.textContent = emp.employeeId;
-    document.getElementById("qrCodeText").textContent = emp.employeeId;
+        function formatPhone(num) {
+            if (!num || !num.includes("-")) return "";
+            const [code, number] = num.split("-");
+            return number;
+        }
 
-    fullName.value = emp.fullName;
-    employeeId.value = emp.employeeId;
-    primaryContact.value = formatPhone(emp.primaryContact);
-    
-    if(emp.primaryContact && emp.primaryContact.includes("-")){
-      const [code] = emp.primaryContact.split("-");
-      const countryCode = document.getElementById("countryCode");
-      if(countryCode) countryCode.value = code;
-    }
+        document.addEventListener("DOMContentLoaded", () => {
 
-    if(emp.secondaryContact){
-      const formatted = formatPhone(emp.secondaryContact);
-      secondaryContact.value = formatted;
-      if(emp.secondaryContact.includes("-")){
-        const [code] = emp.secondaryContact.split("-");
-        const secondaryContactCode = document.querySelector('[id="secondaryContactCode"]');
-        if(secondaryContactCode) secondaryContactCode.value = code;
-      }
-    }
-    
-    entryPage.value = emp.entryPage || "Not specified";
-    designation.value = emp.designation || "Not specified";
-    employeeType.value = emp.employeeType || "Not specified";
+            const empName = document.getElementById("empName");
+            const empId = document.getElementById("empId");
+            const fullName = document.getElementById("fullName");
+            const employeeId = document.getElementById("employeeId");
+            const primaryContact = document.getElementById("primaryContact");
+            const secondaryContact = document.getElementById("secondaryContact");
+            const entryPage = document.getElementById("entryPage");
+            const designation = document.getElementById("designation");
+            const employeeType = document.getElementById("employeeType");
+            const loader = document.getElementById("loader");
 
- 
-    loader.style.display = "none";
+            try {
+                const userId = getUserId() || "U1001";
+                const employees = JSON.parse(localStorage.getItem("employees") || "[]");
 
- 
-    toast(`Employee loaded: ${emp.fullName}`, "success");
+                const emp = employees.find(
+                    e => e.id.toLowerCase() === userId.toLowerCase()
+                );
 
-  } catch (err) {
-    toast("Failed to load employee data", "error");
-    console.error(err);
-  }
-});
-</script>
+                if (!emp) {
+                    loader.style.display = "none";
+                    toast("Employee not found", "error");
+
+                    // Fallback display
+                    empName.textContent = "Not Found";
+                    empId.textContent = "---";
+                    return;
+                }
+
+                empName.textContent = emp.fullName;
+                empId.textContent = emp.employeeId;
+                document.getElementById("qrCodeText").textContent = emp.employeeId;
+
+                fullName.value = emp.fullName;
+                employeeId.value = emp.employeeId;
+                primaryContact.value = formatPhone(emp.primaryContact);
+
+                if (emp.primaryContact && emp.primaryContact.includes("-")) {
+                    const [code] = emp.primaryContact.split("-");
+                    const countryCode = document.getElementById("countryCode");
+                    if (countryCode) {
+                        // Auto-add option if missing
+                        if (!Array.from(countryCode.options).some(o => o.value === code)) {
+                            const opt = document.createElement('option');
+                            opt.value = code;
+                            opt.textContent = code;
+                            countryCode.appendChild(opt);
+                        }
+                        countryCode.value = code;
+                    }
+                }
+
+                if (emp.secondaryContact) {
+                    const formatted = formatPhone(emp.secondaryContact);
+                    secondaryContact.value = formatted;
+                    if (emp.secondaryContact.includes("-")) {
+                        const [code] = emp.secondaryContact.split("-");
+                        const secondaryContactCode = document.getElementById("secondaryContactCode");
+                        if (secondaryContactCode) {
+                            // Auto-add option if missing
+                            if (!Array.from(secondaryContactCode.options).some(o => o.value === code)) {
+                                const opt = document.createElement('option');
+                                opt.value = code;
+                                opt.textContent = code;
+                                secondaryContactCode.appendChild(opt);
+                            }
+                            secondaryContactCode.value = code;
+                        }
+                    }
+                }
+
+                entryPage.value = emp.entryPage || "Not specified";
+                designation.value = emp.designation || "Not specified";
+                employeeType.value = emp.employeeType || "Not specified";
+
+
+                loader.style.display = "none";
+
+
+                toast(`Employee loaded: ${emp.fullName}`, "success");
+
+            } catch (err) {
+                loader.style.display = "none";
+                toast("Failed to load employee data", "error");
+                console.error(err);
+            }
+        });
+    </script>
 </body>
+
 </html>
